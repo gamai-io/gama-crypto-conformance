@@ -1,0 +1,34 @@
+[
+ {
+  "name": "valid",
+  "payload": "{\"decision\":\"allow\",\"amount\":100}",
+  "sshsig": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgtG0q79xDMBAwzv1Ei54ah2oZzI\nk2xQMB90eAng/Q6CYAAAAHbWFuZGF0ZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQy\nNTUxOQAAAED7AP0cB0Hg08zBFeByS2qgKoUZDn5xmPk5crn6M7ryhfN5kuTK7Nuu43gMe2\n0X7k331lmhKxjWUphRhsHU+NwO\n-----END SSH SIGNATURE-----\n",
+  "namespace": "mandate",
+  "pubkey": "b46d2aefdc43301030cefd448b9e1a876a19cc8936c50301f747809e0fd0e826",
+  "expect": "valid"
+ },
+ {
+  "name": "tampered-payload",
+  "payload": "{\"decision\":\"allow\",\"amount\":999}",
+  "sshsig": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgtG0q79xDMBAwzv1Ei54ah2oZzI\nk2xQMB90eAng/Q6CYAAAAHbWFuZGF0ZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQy\nNTUxOQAAAED7AP0cB0Hg08zBFeByS2qgKoUZDn5xmPk5crn6M7ryhfN5kuTK7Nuu43gMe2\n0X7k331lmhKxjWUphRhsHU+NwO\n-----END SSH SIGNATURE-----\n",
+  "namespace": "mandate",
+  "pubkey": "b46d2aefdc43301030cefd448b9e1a876a19cc8936c50301f747809e0fd0e826",
+  "expect": "invalid"
+ },
+ {
+  "name": "wrong-namespace",
+  "payload": "{\"decision\":\"deny\",\"amount\":100}",
+  "sshsig": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgtG0q79xDMBAwzv1Ei54ah2oZzI\nk2xQMB90eAng/Q6CYAAAAHbWFuZGF0ZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQy\nNTUxOQAAAED7AP0cB0Hg08zBFeByS2qgKoUZDn5xmPk5crn6M7ryhfN5kuTK7Nuu43gMe2\n0X7k331lmhKxjWUphRhsHU+NwO\n-----END SSH SIGNATURE-----\n",
+  "namespace": "mandate",
+  "pubkey": "b46d2aefdc43301030cefd448b9e1a876a19cc8936c50301f747809e0fd0e826",
+  "expect": "invalid"
+ },
+ {
+  "name": "empty-payload",
+  "payload": "",
+  "sshsig": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgtG0q79xDMBAwzv1Ei54ah2oZzI\nk2xQMB90eAng/Q6CYAAAAHbWFuZGF0ZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQy\nNTUxOQAAAED7AP0cB0Hg08zBFeByS2qgKoUZDn5xmPk5crn6M7ryhfN5kuTK7Nuu43gMe2\n0X7k331lmhKxjWUphRhsHU+NwO\n-----END SSH SIGNATURE-----\n",
+  "namespace": "mandate",
+  "pubkey": "b46d2aefdc43301030cefd448b9e1a876a19cc8936c50301f747809e0fd0e826",
+  "expect": "invalid"
+ }
+]

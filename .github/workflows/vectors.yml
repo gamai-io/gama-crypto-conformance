@@ -16,6 +16,12 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/cyberphone/json-canonicalization /tmp/jc
           python3 runners/jcs.py --ref /tmp/jc/testdata
+      - name: Cross-implementation SSHSIG (Go vs Python)
+        run: |
+          bash fixtures/generate.sh
+          (cd verifiers/go && go build -o /tmp/sshsigverify .)
+          /tmp/sshsigverify fixtures/sshsig_fixtures.json
+          python3 runners/cross_ssh.py
       - name: NIST ACVP ML-DSA-65
         run: |
           base=https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/ML-DSA-sigVer-FIPS204
