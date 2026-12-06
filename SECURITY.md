@@ -1,7 +1,7 @@
 # Security policy
 
-Report privately through GitHub Security Advisories on the affected repository, or by the
-contact form on gamai.io. Please include the commit, the exact command, and what you expected
+Report privately through GitHub Security Advisories on the affected repository, or through the
+policy page at https://gamai.io/security-policy. Please include the commit, the exact command, and what you expected
 to happen.
 
 We aim to answer within 7 days and to publish a coordinated advisory when a fix ships.
