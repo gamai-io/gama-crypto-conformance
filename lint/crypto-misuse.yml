@@ -1,0 +1,77 @@
+rules:
+  - id: sig-compare-eq
+    languages: [python]
+    message: "Signature/MAC compared with ==; use hmac.compare_digest."
+    severity: ERROR
+    patterns:
+      - pattern: $SIG == $OTHER
+      - metavariable-pattern:
+          metavariable: $SIG
+          pattern-regex: ^(sig|signature|mac|digest|hmac|token)$
+
+  - id: verify-return-ignored
+    languages: [python]
+    message: "verify() result discarded: a failed check does not stop execution."
+    severity: ERROR
+    patterns:
+      - pattern: $OBJ.verify(...)
+      - pattern-not: $X = $OBJ.verify(...)
+      - pattern-not: return $OBJ.verify(...)
+      - pattern-not: |
+          if $OBJ.verify(...):
+            ...
+
+  - id: verify-in-try-except-pass
+    languages: [python]
+    message: "Verification inside try/except that swallows the error."
+    severity: ERROR
+    patterns:
+      - pattern: $OBJ.verify(...)
+      - pattern-inside: |
+          try:
+            ...
+          except ...:
+            pass
+
+  - id: mutable-canonicalization
+    languages: [python]
+    message: "json.dumps into a signed payload without sort_keys: the bytes you sign can differ from the bytes you verify."
+    severity: WARNING
+    patterns:
+      - pattern: $X = json.dumps(...)
+      - pattern-not: $X = json.dumps(..., sort_keys=True, ...)
+      - metavariable-pattern:
+          metavariable: $X
+          pattern-regex: (?i)^(payload|signable|canonical|canon|signed|body|doc|envelope)$
+
+  - id: key-from-env-with-default
+    languages: [python]
+    message: "Key read from env with a fallback default."
+    severity: ERROR
+    patterns:
+      - pattern: os.getenv($NAME, $DEFAULT)
+      - metavariable-pattern:
+          metavariable: $NAME
+          pattern-regex: (?i).*(key|token|secret|password).*
+
+  - id: truncated-signature-check
+    languages: [python]
+    message: "Signature truncated before comparison."
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: $SIG[:$N] == $B
+          - pattern: $B == $SIG[:$N]
+      - metavariable-pattern:
+          metavariable: $SIG
+          pattern-regex: (?i)^(sig|signature|mac|digest|tag)$
+
+  - id: js-signature-eq
+    languages: [javascript, typescript]
+    message: "Signature compared with ===; use a constant-time compare."
+    severity: ERROR
+    patterns:
+      - pattern: $SIG === $OTHER
+      - metavariable-pattern:
+          metavariable: $SIG
+          pattern-regex: ^(sig|signature|mac|digest|tag)$

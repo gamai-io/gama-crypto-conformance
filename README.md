@@ -20,6 +20,24 @@ python3 runners/wycheproof.py --file vectors/ed25519_test.json
 
 A vector set that cannot be fetched is reported as `skipped`, never as `pass`.
 
+## Misuse lint
+
+`lint/crypto-misuse.yml` holds seven rules that no public ruleset covers: `==` on a
+signature, a discarded `verify()` result, verification inside `try/except: pass`,
+`json.dumps` into a signed payload without `sort_keys`, a key read from env with a default,
+a truncated signature check, and `===` on a signature in JavaScript.
+
+`lint/selfcheck.py` runs the rules against `lint/bad_examples/` and **fails when any rule
+does not fire** — zero findings on clean code is only meaningful if the rules still catch
+the bad code.
+
+```bash
+semgrep scan --config lint/crypto-misuse.yml --severity ERROR --error <path>
+```
+
+Current state: **7/7 rules fire on the bad examples, 0 findings across mandate,
+gama-decision-os, gamacua and formfill-broker.**
+
 ## Results (2026-12-06, pyca/cryptography 51.0.1, rfc8785)
 
 | set | result |

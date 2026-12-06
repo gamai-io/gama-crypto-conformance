@@ -8,6 +8,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install cryptography>=45 rfc8785 gama-mandate
+      - name: Install semgrep
+        run: pip install semgrep
+      - name: Lint self-check (must catch every bad example)
+        run: python3 lint/selfcheck.py
       - name: RFC 8032
         run: python3 runners/rfc8032.py
       - name: Wycheproof Ed25519
