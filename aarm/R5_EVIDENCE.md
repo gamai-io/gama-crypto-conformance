@@ -26,6 +26,6 @@ re-run it.
 ```bash
 git clone https://github.com/gamai-io/gama-crypto-conformance
 cd gama-crypto-conformance && python3 runners/rfc8032.py && python3 runners/wycheproof.py
-pip install gama-decision-os==3.2.0
+pip install gama-decision-os==3.2.2
 gama-decision receipt verify scitt/vectors/valid.json
 ```

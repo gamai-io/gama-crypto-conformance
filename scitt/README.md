@@ -14,7 +14,7 @@ This is our statement, with the artefacts that make it checkable.
 ## Run
 
 ```bash
-pip install gama-decision-os==3.2.0
+pip install gama-decision-os==3.2.2
 ```
 
 Four vectors, four documented results:
