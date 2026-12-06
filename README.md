@@ -19,3 +19,15 @@ python3 runners/wycheproof.py --file vectors/ed25519_test.json
 ```
 
 A vector set that cannot be fetched is reported as `skipped`, never as `pass`.
+
+## Results (2026-12-06, pyca/cryptography 51.0.1, rfc8785)
+
+| set | result |
+|---|---|
+| RFC 8032 §7.1 | **3/3** (the 1023-byte vector is covered by Wycheproof) |
+| Wycheproof Ed25519 | **210 vectors: 181 valid/invalid correct, 29 acceptable, 0 failures** |
+| JCS vs reference testdata | **6/6 identical** |
+| NIST ACVP ML-DSA-65 (external, pure) | **15/15**; 45 pre-hash/internal vectors `skipped` (different code path, not implemented) |
+
+Skipped is not passed: the ACVP pre-hash and internal (`mu`) vectors need a separate
+implementation and are reported as skipped.

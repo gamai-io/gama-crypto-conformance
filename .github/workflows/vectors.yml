@@ -1,0 +1,24 @@
+name: vectors
+on: [push, pull_request]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install cryptography>=45 rfc8785 gama-mandate
+      - name: RFC 8032
+        run: python3 runners/rfc8032.py
+      - name: Wycheproof Ed25519
+        run: python3 runners/wycheproof.py
+      - name: JCS reference data
+        run: |
+          git clone --depth 1 https://github.com/cyberphone/json-canonicalization /tmp/jc
+          python3 runners/jcs.py --ref /tmp/jc/testdata
+      - name: NIST ACVP ML-DSA-65
+        run: |
+          base=https://raw.githubusercontent.com/usnistgov/ACVP-Server/master/gen-val/json-files/ML-DSA-sigVer-FIPS204
+          curl -sL -o vectors/acvp_mldsa_sigver_prompt.json $base/prompt.json
+          curl -sL -o vectors/acvp_mldsa_sigver_expected.json $base/expectedResults.json
+          python3 runners/acvp.py

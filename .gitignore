@@ -1,3 +1,5 @@
 vendor/
 __pycache__/
 *.pyc
+vectors/acvp_mldsa_sigver_prompt.json
+vectors/acvp_mldsa_sigver_expected.json
