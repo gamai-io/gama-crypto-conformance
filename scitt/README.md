@@ -14,7 +14,7 @@ This is our statement, with the artefacts that make it checkable.
 ## Run
 
 ```bash
-pip install gama-decision-os
+pip install gama-decision-os==3.3.2
 ```
 
 Seven vectors, seven documented results. (The `signed`, `altered_sig` and `empty_witnesses`
@@ -41,7 +41,7 @@ Notes:
 - `valid.json` stays as the hash-only case so the difference between "hash matches" and
   "signature verified" stays visible.
 
-Measured 2026-12-22 with the repository `main` (after the hash-path fix):
+Measured 2026-12-22 with gama-decision-os 3.3.2 (PyPI):
 
 ```console
 $ gama-decision receipt verify scitt/vectors/valid.json            # {"ok": true,  "checked": 1, "bad": []}   rc=0
