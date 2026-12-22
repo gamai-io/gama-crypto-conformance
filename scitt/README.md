@@ -40,6 +40,11 @@ Notes:
   `receipt witness --verify` reports the witness count separately.
 - `valid.json` stays as the hash-only case so the difference between "hash matches" and
   "signature verified" stays visible.
+- The Ed25519 issuer signature is over the UTF-8 bytes of the hexadecimal `receipt_hash` string, not
+  over the JSON envelope.
+- In `signed.json` the public key travels in the same envelope, so `ok: true` proves that the holder
+  of that key signed — not that the key belongs to the issuer you expect. Trust in the key comes from
+  the verifier's policy, never from the artifact (draft Section 12).
 
 Measured 2026-12-22 with gama-decision-os 3.3.2 (PyPI):
 
