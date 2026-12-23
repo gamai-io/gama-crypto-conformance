@@ -14,7 +14,7 @@ This is our statement, with the artefacts that make it checkable.
 ## Run
 
 ```bash
-pip install gama-decision-os==3.3.2
+pip install gama-decision-os==3.3.6
 ```
 
 Seven vectors, seven documented results. (The `signed`, `altered_sig` and `empty_witnesses`
@@ -46,7 +46,7 @@ Notes:
   of that key signed — not that the key belongs to the issuer you expect. Trust in the key comes from
   the verifier's policy, never from the artifact (draft Section 12).
 
-Measured 2026-12-22 with gama-decision-os 3.3.2 (PyPI):
+Measured 2026-12-23 with gama-decision-os 3.3.6 (PyPI):
 
 ```console
 $ gama-decision receipt verify scitt/vectors/valid.json            # {"ok": true,  "checked": 1, "bad": []}   rc=0
